@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS IS COMING • SÃO PAULO 2026</title>
+    <meta name="description" content="BTS retorna ao Brasil. Turnê exclusiva no Estádio do Morumbi, São Paulo.">
+    <style>
+        /* RESET PROFISSIONAL */
+        :root {
+            --primary: #ff0050;
+            --primary-dark: #cc0040;
+            --secondary: #6c63ff;
+            --dark: #0a0a0a;
+            --light: #ffffff;
+            --gray: #888888;
+            --gold: #ffd700;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        /* CONTAINER TOMORROWLAND */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* TOP NAV - SIMPLIFICADA */
+        .top-nav {
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+
+        .top-nav .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* DROPDOWN EXPERIENCES */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(20, 20, 20, 0.95);
+            backdrop-filter: blur(20px);
+            min-width: 250px;
+            padding: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            z-index: 1001;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 25px;
+            color: var(--light);
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(255, 0, 80, 0.1);
+            color: var(--primary);
+        }
+
+        /* HERO SECTION COM VÍDEO VIMEO FULLSCREEN */
+        .hero {
+            height: 100vh;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* VÍDEO VIMEO FULLSCREEN - CORRIGIDO PARA CELULAR */
+        .video-container iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            min-width: 177.77vh; 
+            min-height: 56.25vw;
+            border: none;
+            filter: brightness(0.7) contrast(1.1);
+            pointer-events: none;
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .video-container iframe {
+                width: 100vw;
+                height: 100vh;
+                min-width: 177.77vh; 
+                min-height: 100vh;
+                object-fit: cover;
+                transform: translate(-50%, -50%);
+            }
+            
+            .hero {
+                height: 100vh;
+                width: 100vw;
+            }
+            
+            .video-container {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .video-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 1;
+        }
+
+        .play-button-cover {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: #0a0a0a;
+            z-index: 10;
+            pointer-events: none;
+            border-radius: 50%;
+            box-shadow: 0 0 60px 50px rgba(10, 10, 10, 0.95), 0 0 120px 100px rgba(10, 10, 10, 0.6);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 0, 80, 0.1), rgba(108, 99, 255, 0.1));
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1200px;
+            padding: 0 20px;
+            z-index: 3;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-title {
+            font-size: 120px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .hero-location {
+            font-size: 24px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* BOTÃO PRÉ-VENDA NO HERO */
+        .hero-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--light);
+            padding: 22px 55px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(255, 0, 80, 0.3);
+        }
+
+        .hero-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 0, 80, 0.4);
+        }
+
+        .hero-button:hover::before {
+            left: 0;
+        }
+
+        /* DATES SECTION */
+        .dates-section {
+            padding: 100px 0;
+            background: rgba(20, 20, 20, 0.8);
+        }
+
+        .dates-container {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 60px;
+        }
+
+        .date-card {
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .date-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--primary), transparent);
+        }
+
+        .date-label {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .date-main {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .date-year {
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: 300;
+        }
+
+        /* BTS MOVIE WEEKS SECTION - COM NOVA IMAGEM DOS CANTORES */
+        .movie-section {
+            padding: 120px 0;
+            background: rgba(10, 10, 10, 0.9);
+        }
+
+        .movie-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        .movie-poster {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .movie-poster:hover img {
+            transform: scale(1.03);
+        }
+
+        .movie-poster::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 0, 80, 0.1), rgba(108, 99, 255, 0.1));
+            pointer-events: none;
+        }
+
+        .movie-story {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        .story-text {
+            font-size: 18px;
+            line-height: 1.9;
+            color: var(--gray);
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        /* EXPERIENCES SECTION */
+        .experiences-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.9) 0%, rgba(20, 20, 30, 0.95) 100%);
+        }
+
+        .experiences-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .experience-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 0, 80, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .experience-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .experience-icon {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: var(--primary);
+            opacity: 0.9;
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.1), rgba(108, 99, 255, 0.1));
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .experience-card:hover .experience-icon {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(108, 99, 255, 0.2));
+        }
+
+        .experience-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--light);
+            letter-spacing: 1px;
+        }
+
+        .experience-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray);
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .experience-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        /* MAPA DO EVENTO SECTION - ESTÁDIO DE FUTEBOL COM PALCO 360 */
+        .map-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, rgba(15, 15, 20, 0.95) 0%, rgba(10, 10, 15, 0.98) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 0, 80, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(108, 99, 255, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header .section-subtitle {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .section-header .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--light);
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .map-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .map-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .stage-map-container {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            background: linear-gradient(135deg, rgba(20, 20, 25, 0.8), rgba(15, 15, 20, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .stadium-oval {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 580px;
+            height: 480px;
+        }
+
+        .football-field {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            height: 220px;
+            background: linear-gradient(90deg, 
+                rgba(34, 139, 34, 0.12) 0%, 
+                rgba(34, 139, 34, 0.18) 50%, 
+                rgba(34, 139, 34, 0.12) 100%);
+            border: 2px solid rgba(34, 139, 34, 0.35);
+            border-radius: 8px;
+            z-index: 1;
+        }
+
+        .football-field::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .football-field::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .arquibancada-sector {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .arquibancada-sector:hover {
+            z-index: 20;
+        }
+
+        .arquibancada-sector:hover .arquibancada-shape {
+            background: rgba(108, 99, 255, 0.35);
+            border-color: var(--secondary);
+            box-shadow: 0 0 30px rgba(108, 99, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        .arquibancada-shape {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.18), rgba(108, 99, 255, 0.08));
+            border: 2px solid rgba(108, 99, 255, 0.5);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arquibancada-norte {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 420px;
+            height: 55px;
+        }
+
+        .arquibancada-norte .arquibancada-shape {
+            border-radius: 80px 80px 0 0;
+        }
+
+        .arquibancada-sul {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 420px;
+            height: 55px;
+        }
+
+        .arquibancada-sul .arquibancada-shape {
+            border-radius: 0 0 80px 80px;
+        }
+
+        .arquibancada-oeste {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 340px;
+        }
+
+        .arquibancada-oeste .arquibancada-shape {
+            border-radius: 80px 0 0 80px;
+        }
+
+        .arquibancada-leste {
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 340px;
+        }
+
+        .arquibancada-leste .arquibancada-shape {
+            border-radius: 0 80px 80px 0;
+        }
+
+        .arquibancada-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        .arquibancada-oeste .arquibancada-label,
+        .arquibancada-leste .arquibancada-label {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .arquibancada-oeste .arquibancada-label {
+            transform: rotate(180deg);
+        }
+
+        .stage-360 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.45), rgba(108, 99, 255, 0.45));
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 15;
+            animation: pulse360 4s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes pulse360 {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 80, 0.4), 0 0 40px rgba(255, 0, 80, 0.2); }
+            50% { box-shadow: 0 0 0 15px rgba(255, 0, 80, 0), 0 0 60px rgba(255, 0, 80, 0.3); }
+        }
+
+        .stage-360:hover {
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.6), rgba(108, 99, 255, 0.6));
+            border-color: var(--light);
+        }
+
+        .stage-360-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--light);
+            text-align: center;
+            margin-bottom: 3px;
+        }
+
+        .stage-360-icon {
+            font-size: 28px;
+            color: var(--light);
+            animation: rotate360 20s linear infinite;
+        }
+
+        @keyframes rotate360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stage-catwalk {
+            position: absolute;
+            background: linear-gradient(90deg, rgba(255, 0, 80, 0.35), rgba(108, 99, 255, 0.35));
+            border: 1px solid rgba(255, 0, 80, 0.5);
+            z-index: 10;
+        }
+
+        .catwalk-norte {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(-55px);
+            width: 18px;
+            height: 25px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .catwalk-sul {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(55px);
+            width: 18px;
+            height: 25px;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .catwalk-oeste {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(-90px);
+            width: 60px;
+            height: 20px;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .catwalk-leste {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(90px);
+            width: 60px;
+            height: 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .frontstage-sector {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(-100px);
+            width: 140px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .frontstage-shape {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.2));
+            border: 2px solid rgba(255, 215, 0, 0.7);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .frontstage-sector:hover .frontstage-shape {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.5), rgba(255, 165, 0, 0.4));
+            border-color: var(--gold);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        .frontstage-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .backstage-sector {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(100px);
+            width: 140px;
+            height: 40px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .backstage-shape {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.25), rgba(139, 0, 50, 0.18));
+            border: 2px solid rgba(255, 0, 80, 0.6);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .backstage-sector:hover .backstage-shape {
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.4), rgba(139, 0, 50, 0.3));
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(255, 0, 80, 0.5);
+            transform: scale(1.05);
+        }
+
+        .backstage-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .experience-zone {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 25;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .experience-zone:hover {
+            transform: scale(1.1);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .zone-liveplay {
+            top: 15px;
+            left: 15px;
+        }
+
+        .zone-fan {
+            top: 15px;
+            right: 15px;
+        }
+
+        .zone-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+            font-size: 18px;
+            color: var(--light);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .zone-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 8px 18px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            z-index: 30;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .legend-color.arquibancada { background: rgba(108, 99, 255, 0.7); border: 1px solid var(--secondary); }
+        .legend-color.frontstage { background: rgba(255, 215, 0, 0.7); border: 1px solid var(--gold); }
+        .legend-color.backstage { background: rgba(255, 0, 80, 0.7); border: 1px solid var(--primary); }
+        .legend-color.palco { background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; }
+
+        .legend-text {
+            font-size: 9px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Painel de Informações */
+        .info-panel {
+            background: rgba(25, 25, 35, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            height: 800px;
+            overflow-y: auto;
+        }
+
+        .info-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .info-panel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .info-panel::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .info-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 10px;
+        }
+
+        .info-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Informações em Destaque */
+        .info-highlight {
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.1), rgba(108, 99, 255, 0.1));
+            border: 1px solid rgba(255, 0, 80, 0.2);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            animation: highlightPulse 3s infinite;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% { border-color: rgba(255, 0, 80, 0.2); }
+            50% { border-color: rgba(255, 0, 80, 0.4); }
+        }
+
+        .highlight-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-title i {
+            font-size: 24px;
+        }
+
+        .highlight-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--light);
+            opacity: 0.9;
+        }
+
+        /* Detalhes do Setor */
+        .sector-details {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .sector-details:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .details-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .details-title i {
+            color: var(--primary);
+        }
+
+        .details-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .details-list li {
+            padding: 8px 0;
+            color: var(--gray);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .details-list li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .capacity-badge {
+            display: inline-block;
+            background: rgba(255, 0, 80, 0.2);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        /* Modal de Informações */
+        .info-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .info-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: rgba(25, 25, 35, 0.95);
+            border: 1px solid rgba(255, 0, 80, 0.3);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            animation: modalAppear 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(30px);
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 0, 80, 0.2);
+            color: var(--primary);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--light);
+            margin-bottom: 10px;
+        }
+
+        .modal-subtitle {
+            font-size: 16px;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .modal-body {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+
+        .modal-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .modal-feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .modal-feature i {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .modal-feature h4 {
+            color: var(--light);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .modal-feature p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Botão de Comprar Ingresso no Modal */
+        .modal-ticket-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--light);
+            border: none;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 30px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .modal-ticket-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 80, 0.4);
+        }
+
+        /* CTA SECTION COM NOVO BANNER DE DESIGN */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.1), rgba(108, 99, 255, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,0,80,0.03)"/></svg>');
+            background-size: cover;
+            opacity: 0.5;
+        }
+
+        /* ESTILO DO BANNER - NOVA IMAGEM DE DESIGN */
+        .banner-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .banner-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(255, 0, 80, 0.3);
+        }
+
+        .banner-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .banner-container:hover .banner-image {
+            transform: scale(1.02);
+        }
+
+        /* OVERLAY INVISÍVEL QUE OCUPA TODO O BANNER */
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 1;
+        }
+
+        /* TEXTO ESCONDIDO (só para acessibilidade) */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(5, 5, 10, 0.95);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--light);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-text {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--light);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: var(--transition);
+            font-size: 20px;
+        }
+
+        .social-link:hover {
+            opacity: 1;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .insta-link {
+            color: var(--primary);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .insta-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .insta-link:hover::after {
+            width: 100%;
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 90px;
+            }
+            
+            .dates-container {
+                gap: 60px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .experiences-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .banner-container {
+                max-width: 700px;
+            }
+            
+            .section-header .section-title {
+                font-size: 42px;
+            }
+            
+            .map-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .stage-map-container {
+                height: 700px;
+            }
+            
+            .stadium-oval {
+                width: 700px;
+                height: 550px;
+            }
+            
+            .info-panel {
+                height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            /* HERO MOBILE - VÍDEO FULLSCREEN CORRIGIDO */
+            .hero {
+                min-height: 100vh !important;
+                height: 100vh !important;
+                padding-top: 60px;
+            }
+            
+            .hero-bg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+            
+            /* VÍDEO FULLSCREEN NO CELULAR - CORREÇÃO CRÍTICA */
+            .video-container iframe {
+                width: 100vw !important;
+                height: 100vh !important;
+                min-width: 100% !important;
+                min-height: 100% !important;
+                transform: translate(-50%, -50%) !important;
+                object-fit: cover !important;
+            }
+            
+            .video-container {
+                width: 100vw !important;
+                height: 100vh !important;
+            }
+            
+            .hero-title {
+                font-size: 42px;
+                letter-spacing: -1px;
+            }
+            
+            .hero-subtitle {
+                font-size: 14px;
+                letter-spacing: 3px;
+                margin-bottom: 15px;
+            }
+            
+            .hero-location {
+                font-size: 14px;
+                letter-spacing: 2px;
+                margin-bottom: 40px;
+            }
+            
+            .hero-content {
+                padding: 0 15px;
+                padding-top: 20vh; /* Ajuste para ficar acima do vídeo */
+            }
+            
+            .dates-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .date-card::before {
+                display: none;
+            }
+            
+            .nav-left {
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .date-main {
+                font-size: 42px;
+            }
+            
+            .experience-card {
+                padding: 30px 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .banner-container {
+                max-width: 100%;
+            }
+            
+            /* Stadium Map Mobile - Melhorado */
+            .map-section {
+                padding: 60px 0;
+            }
+            
+            .map-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stage-map-container {
+                height: 420px;
+                min-height: 420px;
+                margin: 0 10px;
+            }
+            
+            .stadium-oval {
+                width: 90%;
+                max-width: 360px;
+                height: 300px;
+            }
+            
+            .football-field {
+                width: 55%;
+                height: 45%;
+            }
+            
+            /* Arquibancadas Mobile - Melhor posicionamento */
+            .arquibancada-norte {
+                top: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 55%;
+                max-width: 200px;
+                height: 35px;
+            }
+            
+            .arquibancada-sul {
+                bottom: 10px;
+                top: auto;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 55%;
+                max-width: 200px;
+                height: 35px;
+            }
+            
+            .arquibancada-oeste {
+                top: 50%;
+                left: 10px;
+                right: auto;
+                transform: translateY(-50%);
+                width: 35px;
+                height: 45%;
+                max-height: 160px;
+            }
+            
+            .arquibancada-leste {
+                top: 50%;
+                right: 10px;
+                left: auto;
+                transform: translateY(-50%);
+                width: 35px;
+                height: 45%;
+                max-height: 160px;
+            }
+            
+            .arquibancada-label {
+                font-size: 8px;
+                letter-spacing: 0.5px;
+            }
+            
+            /* Stage 360 Mobile */
+            .stage-360 {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .stage-360-label {
+                font-size: 9px;
+            }
+            
+            .stage-360-icon {
+                font-size: 22px;
+            }
+            
+            /* FrontStage and BackStage Mobile */
+            .frontstage-sector {
+                transform: translate(-50%, -50%) translateY(-65px);
+                width: 100px;
+                height: 28px;
+            }
+            
+            .backstage-sector {
+                transform: translate(-50%, -50%) translateY(65px);
+                width: 100px;
+                height: 28px;
+            }
+            
+            .frontstage-label, .backstage-label {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+            
+            /* Catwalks Mobile */
+            .stage-catwalk {
+                display: none;
+            }
+            
+            /* Experience Zones Mobile */
+            .experience-zone {
+                padding: 8px;
+            }
+            
+            .zone-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .zone-label {
+                font-size: 7px;
+            }
+            
+            /* Info Panel Mobile */
+            .info-panel {
+                padding: 20px;
+            }
+            
+            .panel-header h3 {
+                font-size: 20px;
+            }
+            
+            .price-value {
+                font-size: 28px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .feature-item {
+                padding: 12px;
+                font-size: 12px;
+            }
+            
+            /* Map Legend Mobile */
+            .map-legend {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+                padding: 10px 15px;
+                bottom: 8px;
+            }
+            
+            .legend-item {
+                font-size: 8px;
+            }
+            
+            .legend-color {
+                width: 10px;
+                height: 10px;
+            }
+            
+            .modal-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header .section-title {
+                font-size: 28px;
+            }
+            
+            .section-header {
+                margin-bottom: 40px;
+            }
+            
+            .section-description {
+                font-size: 15px;
+            }
+        }
+
+        /* AJUSTES ESPECÍFICOS PARA CELULARES PEQUENOS */
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 32px;
+                letter-spacing: -1px;
+            }
+            
+            .hero-subtitle {
+                font-size: 12px;
+                letter-spacing: 2px;
+            }
+            
+            .top-nav .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-left {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                font-size: 12px;
+            }
+            
+            .hero-button {
+                padding: 15px 30px;
+                font-size: 12px;
+            }
+            
+            /* VÍDEO EXTRA FULLSCREEN PARA CELULARES PEQUENOS */
+            .video-container iframe {
+                width: 120vw !important; /* Estica além das bordas */
+                height: 120vh !important;
+                min-width: 120% !important;
+                min-height: 120% !important;
+                transform: translate(-50%, -50%) scale(1.1) !important;
+            }
+            
+            /* Stadium Map Extra Small - Mantém visibilidade */
+            .stage-map-container {
+                height: 380px;
+                min-height: 380px;
+            }
+            
+            .stadium-oval {
+                width: 95%;
+                max-width: 320px;
+                height: 280px;
+            }
+            
+            /* Arquibancadas mantém posição relativa */
+            .arquibancada-norte {
+                top: 8px;
+                height: 30px;
+                width: 50%;
+                max-width: 160px;
+            }
+            
+            .arquibancada-sul {
+                bottom: 8px;
+                height: 30px;
+                width: 50%;
+                max-width: 160px;
+            }
+            
+            .arquibancada-oeste {
+                left: 8px;
+                width: 30px;
+                height: 40%;
+                max-height: 130px;
+            }
+            
+            .arquibancada-leste {
+                right: 8px;
+                width: 30px;
+                height: 40%;
+                max-height: 130px;
+            }
+            
+            .arquibancada-label {
+                font-size: 7px;
+            }
+            
+            .stage-360 {
+                width: 65px;
+                height: 65px;
+            }
+            
+            .stage-360-label {
+                font-size: 8px;
+            }
+            
+            .stage-360-icon {
+                font-size: 18px;
+            }
+            
+            .frontstage-sector {
+                transform: translate(-50%, -50%) translateY(-55px);
+                width: 85px;
+                height: 24px;
+            }
+            
+            .backstage-sector {
+                transform: translate(-50%, -50%) translateY(55px);
+                width: 85px;
+                height: 24px;
+            }
+            
+            .frontstage-label, .backstage-label {
+                font-size: 8px;
+            }
+            
+            .experience-zone {
+                padding: 6px;
+            }
+            
+            .zone-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+                margin-bottom: 4px;
+            }
+            
+            .zone-label {
+                font-size: 6px;
+            }
+            
+            .info-panel {
+                padding: 15px;
+            }
+            
+            .price-value {
+                font-size: 24px;
+            }
+            
+            .experience-title {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .story-title {
+                font-size: 22px;
+            }
+            
+            .map-legend {
+                padding: 8px 12px;
+                gap: 6px;
+            }
+            
+            .legend-text {
+                font-size: 7px;
+            }
+            
+            .legend-color {
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+        /* CELULAR DEITADO (LANDSCAPE) */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .video-container iframe {
+                width: 110vw !important;
+                height: 110vh !important;
+                transform: translate(-50%, -50%) scale(1.05) !important;
+            }
+            
+            .hero-content {
+                padding-top: 10vh; /* Menos padding em modo paisagem */
+            }
+            
+            .hero-title {
+                font-size: 28px;
+                margin-bottom: 10px;
+            }
+            
+            .hero-subtitle {
+                font-size: 11px;
+                margin-bottom: 8px;
+            }
+            
+            .hero-location {
+                font-size: 12px;
+                margin-bottom: 20px;
+            }
+            
+            .hero-button {
+                padding: 12px 25px;
+                font-size: 12px;
+                margin-top: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TOP NAV SIMPLIFICADA -->
+    <nav class="top-nav">
+        <div class="container">
+            <div class="nav-left">
+                <a href="#dates" class="nav-link">Festivals & Events</a>
+                <div class="dropdown">
+                    <a href="#experiences" class="nav-link">Experiences</a>
+                    <div class="dropdown-content">
+                        <a href="#experiences">Experiência Imersiva</a>
+                        <a href="#experiences">Euphoria Experience</a>
+                        <a href="#experiences">ARMY Zone VIP</a>
+                        <a href="#experiences">Backstage Tour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION COM VÍDEO VIMEO FULLSCREEN -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="video-container">
+                <!-- VÍDEO VIMEO COM FULLSCREEN GARANTIDO -->
+                <iframe 
+                    src="https://player.vimeo.com/video/1160893695?autoplay=1&muted=1&loop=1&background=1&controls=0&quality=1080p&autopause=0&muted=1&playsinline=1"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    frameborder="0"
+                    style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100vw; height: 100vh; min-width: 100%; min-height: 100%; border: none; filter: brightness(0.7) contrast(1.1); pointer-events: none; object-fit: cover;">
+                </iframe>
+                <div class="play-button-cover"></div>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-subtitle">BTS IS COMING</div>
+            <h1 class="hero-title">SÃO PAULO 2026</h1>
+            <div class="hero-location">ESTÁDIO DO MORUMBI • SÃO PAULO, BRASIL</div>
+            <!-- BOTÃO PRÉ-VENDA JUNTO AO VÍDEO -->
+            <a href="#" class="hero-button">PRÉ-VENDA ARMY</a>
+        </div>
+    </section>
+
+    <!-- DATES SECTION -->
+    <section id="dates" class="dates-section">
+        <div class="container">
+            <div class="dates-container">
+                <div class="date-card">
+                    <div class="date-label">DIA 1</div>
+                    <div class="date-main">OUT 28</div>
+                    <div class="date-year">2026</div>
+                </div>
+                <div class="date-card">
+                    <div class="date-label">DIA 2</div>
+                    <div class="date-main">OUT 30</div>
+                    <div class="date-year">2026</div>
+                </div>
+                <div class="date-card">
+                    <div class="date-label">DIA 3</div>
+                    <div class="date-main">OUT 31</div>
+                    <div class="date-year">2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BTS MOVIE WEEKS SECTION - COM NOVA IMAGEM DOS CANTORES -->
+    <section id="movie" class="movie-section">
+        <div class="container">
+            <div class="movie-container">
+                <h2 class="section-title">BTS MOVIE WEEKS</h2>
+                <p class="section-subtitle">Uma experiência cinematográfica imersiva com os maiores sucessos do BTS</p>
+                
+                <div class="movie-poster">
+                    <!-- NOVA IMAGEM DOS CANTORES -->
+                    <img 
+                        src="https://i.ibb.co/Lhh6Xgwd/Chat-GPT-Image-30-de-jan-de-2026-14-57-19.png" 
+                        alt="BTS Movie Weeks - Experiência Cinematográfica"
+                        loading="lazy"
+                    >
+                </div>
+                
+                <div class="movie-story">
+                    <h3 class="story-title">UMA JORNADA CINEMATOGRÁFICA ÚNICA</h3>
+                    <p class="story-text">
+                        BTS Movie Weeks apresenta uma experiência cinematográfica inédita, combinando os maiores 
+                        sucessos visuais do grupo com tecnologia de ponta em salas IMAX. Durante duas semanas 
+                        especiais, os fãs poderão reviver momentos icônicos da carreira do BTS em qualidade 4K 
+                        com som surround Dolby Atmos.
+                    </p>
+                    <p class="story-text">
+                        Cada sessão é uma imersão completa no universo BTS, desde os primeiros clipes até as 
+                        produções mais recentes. Edições especiais, making of exclusivo e cenas nunca antes 
+                        vistas fazem parte desta experiência limitada que celebra a trajetória do grupo que 
+                        revolucionou a indústria musical global.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCES SECTION -->
+    <section id="experiences" class="experiences-section">
+        <div class="container">
+            <div class="experiences-container">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 20px;">EXPERIÊNCIAS EXCLUSIVAS</h2>
+                <p class="section-subtitle" style="text-align: center; margin-bottom: 60px;">Viva momentos únicos com o BTS em um nível totalmente novo</p>
+                
+                <div class="experiences-grid">
+                    <div class="experience-card">
+                        <span class="experience-number">01</span>
+                        <div class="experience-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <h3 class="experience-title">EXPERIÊNCIA IMERSIVA</h3>
+                        <p class="experience-text">
+                            Realidade aumentada e projeções 360° que transportam você para dentro dos clipes 
+                            e universo BTS. Uma jornada sensorial completa com tecnologia de ponta.
+                        </p>
+                    </div>
+                    
+                    <div class="experience-card">
+                        <span class="experience-number">02</span>
+                        <div class="experience-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="experience-title">EUPHORIA EXPERIENCE</h3>
+                        <p class="experience-text">
+                            Área VIP com open bar gastronômico, lounge exclusivo e visão privilegiada do 
+                            palco principal. Serviço de concierge e amenities premium.
+                        </p>
+                    </div>
+                    
+                    <div class="experience-card">
+                        <span class="experience-number">03</span>
+                        <div class="experience-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="experience-title">ARMY ZONE VIP</h3>
+                        <p class="experience-text">
+                            Setor exclusivo para fãs ARMY com meet & greet, fotos no palco, 
+                            merchandising limitado e acesso antecipado ao soundcheck.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- MAPA DO EVENTO SECTION - ESTÁDIO DE FUTEBOL COM PALCO 360 -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">LAYOUT OFICIAL</div>
+                <h2 class="section-title">MAPA DO ESTÁDIO MORUMBI</h2>
+                <p class="section-description">
+                    Estádio de futebol com palco 360° central. Clique nos setores para mais informações.
+                </p>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-layout">
+                    <!-- Mapa Interativo - Estádio de Futebol -->
+                    <div class="stage-map-container">
+                        <!-- Estrutura do Estádio Oval -->
+                        <div class="stadium-oval">
+                            <!-- Campo de Futebol (gramado) -->
+                            <div class="football-field"></div>
+                            
+                            <!-- Arquibancadas - Norte -->
+                            <div class="arquibancada-sector arquibancada-norte" data-info="arquibancada-norte">
+                                <div class="arquibancada-shape">
+                                    <div class="arquibancada-label">ARQUIBANCADA NORTE</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Arquibancadas - Sul -->
+                            <div class="arquibancada-sector arquibancada-sul" data-info="arquibancada-sul">
+                                <div class="arquibancada-shape">
+                                    <div class="arquibancada-label">ARQUIBANCADA SUL</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Arquibancadas - Oeste -->
+                            <div class="arquibancada-sector arquibancada-oeste" data-info="arquibancada-oeste">
+                                <div class="arquibancada-shape">
+                                    <div class="arquibancada-label">OESTE</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Arquibancadas - Leste -->
+                            <div class="arquibancada-sector arquibancada-leste" data-info="arquibancada-leste">
+                                <div class="arquibancada-shape">
+                                    <div class="arquibancada-label">LESTE</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Passarelas do Palco -->
+                            <div class="stage-catwalk catwalk-norte"></div>
+                            <div class="stage-catwalk catwalk-sul"></div>
+                            <div class="stage-catwalk catwalk-oeste"></div>
+                            <div class="stage-catwalk catwalk-leste"></div>
+                            
+                            <!-- Palco 360 Central -->
+                            <div class="stage-360" data-info="palco-360">
+                                <div class="stage-360-label">PALCO 360°</div>
+                                <div class="stage-360-icon">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- FrontStage -->
+                            <div class="frontstage-sector" data-info="frontstage">
+                                <div class="frontstage-shape">
+                                    <div class="frontstage-label">FRONTSTAGE</div>
+                                </div>
+                            </div>
+                            
+                            <!-- BackStage -->
+                            <div class="backstage-sector" data-info="backstage">
+                                <div class="backstage-shape">
+                                    <div class="backstage-label">BACKSTAGE</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Áreas de Experiência -->
+                        <div class="experience-zone zone-liveplay" data-info="live-play">
+                            <div class="zone-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="zone-label">LIVE PLAY</div>
+                        </div>
+                        <div class="experience-zone zone-fan" data-info="fan-zone">
+                            <div class="zone-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="zone-label">FAN ZONE</div>
+                        </div>
+                        
+                        <!-- Legenda -->
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-color arquibancada"></div>
+                                <span class="legend-text">Arquibancada</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color frontstage"></div>
+                                <span class="legend-text">FrontStage</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color backstage"></div>
+                                <span class="legend-text">BackStage</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color palco"></div>
+                                <span class="legend-text">Palco 360°</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Painel de Informações -->
+                    <div class="info-panel">
+                        <div class="info-header">
+                            <h3 class="info-title">LAYOUT EXPLICATIVO</h3>
+                            <div class="info-subtitle">Clique em qualquer área para detalhes</div>
+                        </div>
+                        
+                        <div class="info-highlight">
+                            <div class="highlight-title">
+                                <i class="fas fa-futbol"></i>
+                                ESTÁDIO MORUMBI - PALCO 360°
+                            </div>
+                            <p class="highlight-text">
+                                <strong>Estádio de futebol transformado em arena de shows</strong> com palco 360° central rotativo. 
+                                <strong>Arquibancadas</strong> ao redor do campo, <strong>FrontStage</strong> na frente do palco e 
+                                <strong>BackStage</strong> atrás com visão exclusiva dos bastidores.
+                            </p>
+                        </div>
+                        
+                        <div class="sector-details" id="default-info">
+                            <div class="details-title">
+                                <i class="fas fa-map-marked-alt"></i>
+                                COMO NAVEGAR NO MAPA
+                            </div>
+                            <ul class="details-list">
+                                <li>Clique em qualquer setor colorido no mapa</li>
+                                <li>Arquibancadas: 4 setores ao redor do campo</li>
+                                <li>FrontStage: área premium na frente do palco</li>
+                                <li>BackStage: área com visão dos bastidores</li>
+                                <li>Live Play e Fan Zone: áreas de experiência</li>
+                            </ul>
+                            <div class="capacity-badge">CAPACIDADE TOTAL: 50.000 PESSOAS</div>
+                        </div>
+                        
+                        <!-- Informações dinâmicas serão inseridas aqui via JavaScript -->
+                        <div id="dynamic-info"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Informações (adicionado no final do body) -->
+    <div id="infoModal" class="info-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">TÍTULO DO SETOR</h3>
+                <div class="modal-subtitle" id="modalSubtitle">SUBTÍTULO DO SETOR</div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo dinâmico -->
+            </div>
+            <a href="#" class="modal-ticket-btn" id="modalTicketBtn">
+                <i class="fas fa-ticket-alt"></i> COMPRAR INGRESSO PARA ESTE SETOR
+            </a>
+        </div>
+    </div>
+
+    <!-- CTA SECTION COM NOVO BANNER DE DESIGN -->
+    <section class="cta-section">
+        <div class="container">
+            <!-- BANNER COM NOVA IMAGEM DE DESIGN -->
+            <div class="banner-container" id="banner">
+                <!-- NOVA IMAGEM DE DESIGN GRÁFICO -->
+                <img 
+                    src="https://i.ibb.co/rGMPhQMW/Design-sem-nome.jpg" 
+                    alt="Design Exclusivo BTS São Paulo 2026" 
+                    class="banner-image"
+                    loading="lazy"
+                >
+                <!-- OVERLAY INVISÍVEL QUE OCUPA TODO O BANNER -->
+                <div class="banner-overlay" role="button" tabindex="0" 
+                     aria-label="Clique para voltar ao topo do site">
+                    <span class="sr-only">Voltar ao topo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">SYMPLA<span>BTS</span></div>
+                    <p class="footer-text">Produzindo os maiores eventos de K-pop no Brasil com qualidade internacional e respeito à cultura ARMY.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/sympla.com.br/" class="social-link" target="_blank" title="Instagram Sympla">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Evento</h4>
+                    <ul class="footer-links">
+                        <li><a href="#movie">BTS Movie Weeks</a></li>
+                        <li><a href="#experiences">Experiências VIP</a></li>
+                        <li><a href="#map">Mapa do Evento</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Ingressos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Pré-venda ARMY</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contato</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.instagram.com/sympla.com.br/" target="_blank" class="insta-link">Suporte ARMY</a></li>
+                        <li><a href="https://www.instagram.com/sympla.com.br/" target="_blank" class="insta-link">Parcerias</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 BTS CREW BRAZIL. TODOS OS DIREITOS RESERVADOS. | 
+                Parceria oficial: <a href="https://www.instagram.com/sympla.com.br/" target="_blank" class="insta-link">@sympla.com.br</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT FINALIZADO -->
+    <script>
+        // Smooth scroll para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Banner clica para voltar ao topo
+        document.querySelector('.banner-overlay').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Banner também funciona com tecla Enter (acessibilidade)
+        document.querySelector('.banner-overlay').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // Efeito de scroll na navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.top-nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.98)';
+                navbar.style.backdropFilter = 'blur(30px)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            }
+        });
+
+        // Simulação de pré-venda
+        document.querySelector('.hero-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('🎟️ PRÉ-VENDA BTS IS COMING!\n\nRedirecionando para a plataforma oficial de vendas...\n\nParceria: @sympla.com.br');
+            window.open('https://www.instagram.com/sympla.com.br/', '_blank');
+        });
+
+        // Fechar dropdown ao clicar fora
+        document.addEventListener('click', function(event) {
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                if (!dropdown.contains(event.target)) {
+                    const content = dropdown.querySelector('.dropdown-content');
+                    if (content) content.style.display = 'none';
+                }
+            });
+        });
+
+        // Animações para os cards de experiência
+        const experienceCards = document.querySelectorAll('.experience-card');
+        experienceCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // Tooltip ao passar mouse no banner
+        const banner = document.querySelector('.banner-container');
+        banner.addEventListener('mouseenter', function() {
+            this.style.cursor = 'pointer';
+            this.title = 'Clique para voltar ao topo';
+        });
+
+        // DADOS DOS SETORES - Estádio de Futebol com Palco 360
+        const sectorData = {
+            'arquibancada-norte': {
+                title: 'ARQUIBANCADA NORTE',
+                subtitle: 'SETOR SUPERIOR • VISÃO PANORÂMICA',
+                features: [
+                    {
+                        icon: 'fas fa-eye',
+                        title: 'Visão Panorâmica',
+                        text: 'Vista completa do palco 360° e de todo o campo'
+                    },
+                    {
+                        icon: 'fas fa-users',
+                        title: 'Alta Capacidade',
+                        text: 'Setor amplo com excelente espaço entre assentos'
+                    },
+                    {
+                        icon: 'fas fa-video',
+                        title: 'Telões Frontais',
+                        text: 'Acesso visual direto aos telões principais'
+                    },
+                    {
+                        icon: 'fas fa-shield-alt',
+                        title: 'Área Coberta',
+                        text: 'Proteção contra intempéries'
+                    }
+                ],
+                description: 'Setor superior norte com vista panorâmica privilegiada de todo o espetáculo. Ideal para quem quer apreciar as coreografias e formações completas.',
+                capacity: '12.000 pessoas',
+                price: 'Standard',
+                benefits: [
+                    'Vista panorâmica do show completo',
+                    'Assentos numerados e confortáveis',
+                    'Acesso fácil a banheiros e alimentação',
+                    'Área coberta'
+                ]
+            },
+            'arquibancada-sul': {
+                title: 'ARQUIBANCADA SUL',
+                subtitle: 'SETOR SUPERIOR • VISÃO COMPLETA',
+                features: [
+                    {
+                        icon: 'fas fa-eye',
+                        title: 'Perspectiva Única',
+                        text: 'Ângulo diferenciado do palco 360°'
+                    },
+                    {
+                        icon: 'fas fa-couch',
+                        title: 'Conforto Premium',
+                        text: 'Assentos com maior espaçamento'
+                    },
+                    {
+                        icon: 'fas fa-door-open',
+                        title: 'Acesso Facilitado',
+                        text: 'Próximo às entradas principais do estádio'
+                    },
+                    {
+                        icon: 'fas fa-utensils',
+                        title: 'Gastronomia',
+                        text: 'Próximo aos principais pontos de alimentação'
+                    }
+                ],
+                description: 'Setor superior sul, espelhado ao norte, oferecendo perspectiva complementar do show. Proximidade com entradas e serviços.',
+                capacity: '12.000 pessoas',
+                price: 'Standard',
+                benefits: [
+                    'Vista completa do espetáculo',
+                    'Fácil acesso e evacuação',
+                    'Próximo a serviços essenciais',
+                    'Assentos confortáveis'
+                ]
+            },
+            'arquibancada-oeste': {
+                title: 'ARQUIBANCADA OESTE',
+                subtitle: 'SETOR LATERAL • VISÃO PRIVILEGIADA',
+                features: [
+                    {
+                        icon: 'fas fa-sun',
+                        title: 'Sol Poente',
+                        text: 'Iluminação natural durante o pôr do sol'
+                    },
+                    {
+                        icon: 'fas fa-camera',
+                        title: 'Melhor Fotografia',
+                        text: 'Ângulo ideal para fotos do palco'
+                    },
+                    {
+                        icon: 'fas fa-star',
+                        title: 'Visão Lateral VIP',
+                        text: 'Perspectiva lateral completa das performances'
+                    },
+                    {
+                        icon: 'fas fa-chair',
+                        title: 'Cadeiras Premium',
+                        text: 'Setor com assentos diferenciados'
+                    }
+                ],
+                description: 'Setor lateral oeste com visão privilegiada das performances. Excelente para fotografia e apreciação detalhada.',
+                capacity: '8.000 pessoas',
+                price: 'Premium',
+                benefits: [
+                    'Visão lateral completa',
+                    'Ângulo fotogênico',
+                    'Assentos premium',
+                    'Experiência diferenciada'
+                ]
+            },
+            'arquibancada-leste': {
+                title: 'ARQUIBANCADA LESTE',
+                subtitle: 'SETOR LATERAL • EXPERIÊNCIA ÚNICA',
+                features: [
+                    {
+                        icon: 'fas fa-moon',
+                        title: 'Nascer da Lua',
+                        text: 'Vista privilegiada durante shows noturnos'
+                    },
+                    {
+                        icon: 'fas fa-tv',
+                        title: 'Telões Laterais',
+                        text: 'Acesso visual aos telões de apoio'
+                    },
+                    {
+                        icon: 'fas fa-hand-sparkles',
+                        title: 'Interação Visual',
+                        text: 'Contato visual frequente com os artistas'
+                    },
+                    {
+                        icon: 'fas fa-parking',
+                        title: 'Estacionamento',
+                        text: 'Próximo ao estacionamento principal'
+                    }
+                ],
+                description: 'Setor lateral leste, complementar ao oeste, oferecendo experiência única com acesso facilitado ao estacionamento.',
+                capacity: '8.000 pessoas',
+                price: 'Premium',
+                benefits: [
+                    'Visão lateral privilegiada',
+                    'Acesso rápido ao estacionamento',
+                    'Telões laterais visíveis',
+                    'Experiência completa'
+                ]
+            },
+            'frontstage': {
+                title: 'FRONTSTAGE',
+                subtitle: 'PISTA PREMIUM • PROXIMIDADE MÁXIMA',
+                features: [
+                    {
+                        icon: 'fas fa-star',
+                        title: 'Primeira Fila',
+                        text: 'Posição mais próxima do palco 360°'
+                    },
+                    {
+                        icon: 'fas fa-hand-paper',
+                        title: 'Interação Direta',
+                        text: 'Possibilidade de contato visual e high-fives'
+                    },
+                    {
+                        icon: 'fas fa-music',
+                        title: 'Som Imersivo',
+                        text: 'Experiência sonora intensa e envolvente'
+                    },
+                    {
+                        icon: 'fas fa-heart',
+                        title: 'Energia Máxima',
+                        text: 'Sinta a vibração do show de perto'
+                    }
+                ],
+                description: 'Área de pista premium na frente do palco 360°. A experiência mais intensa e próxima dos membros do BTS. Setor para ARMYs que querem viver o show ao máximo.',
+                capacity: '3.000 pessoas',
+                price: 'VIP Premium',
+                benefits: [
+                    'Máxima proximidade do palco',
+                    'Interação direta com artistas',
+                    'Experiência sonora imersiva',
+                    'Energia incomparável'
+                ]
+            },
+            'backstage': {
+                title: 'BACKSTAGE',
+                subtitle: 'PISTA TRASEIRA • VISÃO DOS BASTIDORES',
+                features: [
+                    {
+                        icon: 'fas fa-door-open',
+                        title: 'Vista Backstage',
+                        text: 'Ângulo único das entradas e saídas'
+                    },
+                    {
+                        icon: 'fas fa-sync-alt',
+                        title: 'Rotação 360°',
+                        text: 'Veja o palco girar de perspectiva única'
+                    },
+                    {
+                        icon: 'fas fa-volume-down',
+                        title: 'Som Equilibrado',
+                        text: 'Mixagem de áudio mais balanceada'
+                    },
+                    {
+                        icon: 'fas fa-walking',
+                        title: 'Mais Espaço',
+                        text: 'Área geralmente com mais conforto'
+                    }
+                ],
+                description: 'Área de pista atrás do palco 360° com perspectiva exclusiva dos bastidores. Veja momentos únicos das entradas, trocas de figurino e preparações.',
+                capacity: '2.500 pessoas',
+                price: 'Premium',
+                benefits: [
+                    'Visão exclusiva dos bastidores',
+                    'Mais espaço e conforto',
+                    'Som mais equilibrado',
+                    'Perspectiva diferenciada'
+                ]
+            },
+            'palco-360': {
+                title: 'PALCO 360° ROTATIVO',
+                subtitle: 'CENTRO DO ESPETÁCULO • TECNOLOGIA AVANÇADA',
+                features: [
+                    {
+                        icon: 'fas fa-sync-alt',
+                        title: 'Rotação Completa',
+                        text: 'Gira 360° para alcançar todos os ângulos'
+                    },
+                    {
+                        icon: 'fas fa-user-friends',
+                        title: 'Interação Total',
+                        text: 'Todos os membros são vistos de todos os lados'
+                    },
+                    {
+                        icon: 'fas fa-compact-disc',
+                        title: 'Plataforma Giratória',
+                        text: 'Estrutura mecânica de alta precisão'
+                    },
+                    {
+                        icon: 'fas fa-lightbulb',
+                        title: 'Iluminação 360°',
+                        text: 'Sistema de luzes que acompanha a rotação'
+                    }
+                ],
+                description: 'Palco circular rotativo central - o coração do espetáculo. Tecnologia de ponta que permite performances em 360°, garantindo que todos os ARMYs tenham momentos especiais.',
+                capacity: 'Performance',
+                price: 'Tecnologia',
+                benefits: [
+                    'Experiência 360° imersiva',
+                    'Interação democrática',
+                    'Tecnologia de última geração',
+                    'Efeitos visuais impressionantes'
+                ]
+            },
+            'live-play': {
+                title: 'ÁREA LIVE PLAY',
+                subtitle: 'TRANSMISSÃO AO VIVO • EXPERIÊNCIA COLETIVA',
+                features: [
+                    {
+                        icon: 'fas fa-tv',
+                        title: 'Telões 8K',
+                        text: 'Transmissão em telas gigantes com qualidade 8K'
+                    },
+                    {
+                        icon: 'fas fa-couch',
+                        title: 'Zona de Conforto',
+                        text: 'Puffs, redes e áreas de descanso premium'
+                    },
+                    {
+                        icon: 'fas fa-utensils',
+                        title: 'Gastronomia Temática',
+                        text: 'Food trucks com comidas inspiradas no BTS'
+                    },
+                    {
+                        icon: 'fas fa-gamepad',
+                        title: 'Atividades Interativas',
+                        text: 'Games, quizzes e experiências AR exclusivas'
+                    }
+                ],
+                description: 'Área externa com transmissão ao vivo em telas gigantes 8K. Inclui zona de conforto, gastronomia temática e atividades interativas.',
+                capacity: '5.000 pessoas',
+                price: 'Acesso Livre*',
+                benefits: [
+                    'Transmissão em qualidade 8K',
+                    'Conforto e amenities',
+                    'Gastronomia temática',
+                    'Atividades interativas exclusivas'
+                ]
+            },
+            'fan-zone': {
+                title: 'FAN ZONE ARMY',
+                subtitle: 'COMUNIDADE • TROCAS • MEMÓRIAS',
+                features: [
+                    {
+                        icon: 'fas fa-exchange-alt',
+                        title: 'Trading Zone',
+                        text: 'Área oficial para troca de photocards e merch'
+                    },
+                    {
+                        icon: 'fas fa-palette',
+                        title: 'ARMY Projects',
+                        text: 'Exposição de projetos de fãs e artes'
+                    },
+                    {
+                        icon: 'fas fa-camera-retro',
+                        title: 'Photo Experiences',
+                        text: 'Cenários temáticos para fotos memoráveis'
+                    },
+                    {
+                        icon: 'fas fa-gift',
+                        title: 'Surpresas BTS',
+                        text: 'Ativações especiais e brindes exclusivos'
+                    }
+                ],
+                description: 'Espaço dedicado à comunidade ARMY com área de trocas, exposições de fan projects, cenários para fotos e surpresas exclusivas.',
+                capacity: '3.000 pessoas',
+                price: 'Acesso Livre*',
+                benefits: [
+                    'Troca oficial de photocards',
+                    'Exposição de projetos ARMY',
+                    'Cenários temáticos para fotos',
+                    'Surpresas e ativações exclusivas'
+                ]
+            }
+        };
+
+        // Elementos do DOM
+        const infoModal = document.getElementById('infoModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalTicketBtn = document.getElementById('modalTicketBtn');
+        const dynamicInfo = document.getElementById('dynamic-info');
+
+        // Função para mostrar informações no painel lateral
+        function showSectorInfo(sectorId) {
+            const data = sectorData[sectorId];
+            if (!data) return;
+
+            dynamicInfo.innerHTML = `
+                <div class="sector-details">
+                    <div class="details-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        ${data.title}
+                    </div>
+                    <p style="color: var(--light); margin-bottom: 20px; font-size: 15px; line-height: 1.7;">
+                        ${data.description}
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin: 20px 0;">
+                        ${data.features.map(feature => `
+                            <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; border-left: 3px solid var(--primary);">
+                                <i class="${feature.icon}" style="color: var(--primary); font-size: 20px; margin-bottom: 10px; display: block;"></i>
+                                <h4 style="color: var(--light); margin: 8px 0 5px; font-size: 15px;">${feature.title}</h4>
+                                <p style="font-size: 13px; color: var(--gray); line-height: 1.6;">${feature.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">CAPACIDADE</div>
+                            <div style="font-size: 18px; font-weight: 600; color: var(--primary);">${data.capacity}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">CATEGORIA</div>
+                            <div style="font-size: 18px; font-weight: 600; color: var(--light);">${data.price}</div>
+                        </div>
+                    </div>
+                    
+                    <button class="modal-ticket-btn" style="margin-top: 25px; padding: 12px;" onclick="showModal('${sectorId}')">
+                        <i class="fas fa-info-circle"></i> VER DETALHES COMPLETOS
+                    </button>
+                </div>
+            `;
+
+            if (window.mapInitialized) {
+                dynamicInfo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            
+            highlightElement(sectorId);
+        }
+
+        // Função para mostrar o modal
+        function showModal(sectorId) {
+            const data = sectorData[sectorId];
+            if (!data) return;
+
+            modalTitle.textContent = data.title;
+            modalSubtitle.textContent = data.subtitle;
+            
+            modalBody.innerHTML = `
+                <p style="color: var(--light); margin-bottom: 25px; font-size: 16px; line-height: 1.8;">
+                    ${data.description}
+                </p>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3 style="color: var(--light); margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                        PRINCIPAIS VANTAGENS
+                    </h3>
+                    <ul style="color: var(--gray); list-style: none; padding-left: 0;">
+                        ${data.benefits.map(benefit => `
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-check" style="color: var(--primary); font-size: 12px;"></i>
+                                ${benefit}
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                
+                <div class="modal-features">
+                    ${data.features.map(feature => `
+                        <div class="modal-feature">
+                            <i class="${feature.icon}"></i>
+                            <h4>${feature.title}</h4>
+                            <p>${feature.text}</p>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 10px;">
+                    <div>
+                        <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">CAPACIDADE DO SETOR</div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--primary);">${data.capacity}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">CATEGORIA</div>
+                        <div style="font-size: 24px; font-weight: 700; color: var(--light);">${data.price}</div>
+                    </div>
+                </div>
+            `;
+
+            modalTicketBtn.onclick = function(e) {
+                e.preventDefault();
+                alert(`🎟️ Redirecionando para compra de ingressos: ${data.title}\n\nParceria: @sympla.com.br`);
+                window.open('https://www.instagram.com/sympla.com.br/', '_blank');
+            };
+
+            infoModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Função para destacar elemento clicado
+        function highlightElement(sectorId) {
+            const elements = document.querySelectorAll('.arquibancada-sector, .frontstage-sector, .backstage-sector, .stage-360, .experience-zone');
+            elements.forEach(el => {
+                el.style.boxShadow = 'none';
+                el.style.zIndex = '2';
+            });
+            
+            const element = document.querySelector(`[data-info="${sectorId}"]`);
+            if (element) {
+                element.style.boxShadow = '0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 0, 80, 0.5)';
+                element.style.zIndex = '50';
+            }
+        }
+
+        // Configuração dos elementos clicáveis do mapa
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const clickableElements = document.querySelectorAll('.arquibancada-sector, .frontstage-sector, .backstage-sector, .stage-360, .experience-zone');
+                
+                clickableElements.forEach(element => {
+                    element.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const sectorId = this.getAttribute('data-info');
+                        if (!sectorId) return;
+                        
+                        showSectorInfo(sectorId);
+                    });
+                });
+                
+                const frontstage = document.querySelector('.frontstage-sector');
+                if (frontstage) {
+                    showSectorInfo('frontstage');
+                }
+                
+                setTimeout(() => {
+                    window.mapInitialized = true;
+                }, 100);
+                
+            }, 1000);
+        });
+
+        // Fechar modal
+        if (modalClose) {
+            modalClose.addEventListener('click', function() {
+                infoModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        }
+
+        // Fechar modal ao clicar fora
+        if (infoModal) {
+            infoModal.addEventListener('click', function(e) {
+                if (e.target === infoModal) {
+                    infoModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && infoModal && infoModal.classList.contains('active')) {
+                infoModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Efeito de hover no palco 360
+        const stage360 = document.querySelector('.stage-360');
+        if (stage360) {
+            stage360.addEventListener('mouseenter', function() {
+                this.style.transform = 'translate(-50%, -50%) scale(1.1)';
+            });
+            
+            stage360.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        }
+    </script>
+</body>
+</html>
